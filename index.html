@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shubham Kumar — Software Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ── DARK MODE (default) ── */
+:root {
+  --bg:        #080B10;
+  --bg1:       #0D1117;
+  --bg2:       #161B23;
+  --bg3:       #1C2330;
+  --border:    rgba(255,255,255,0.06);
+  --border2:   rgba(255,255,255,0.11);
+  --border3:   rgba(255,255,255,0.18);
+  --text:      #E6EDF3;
+  --text2:     #C9D1D9;
+  --muted:     #7D8590;
+  --soft:      #484F58;
+  --blue:      #58A6FF;
+  --blue2:     #79C0FF;
+  --blue-dim:  rgba(88,166,255,0.08);
+  --green:     #3FB950;
+  --green-dim: rgba(63,185,80,0.1);
+  --purple:    #BC8CFF;
+  --nav-bg:    rgba(8,11,16,0.88);
+  --dot:       rgba(255,255,255,0.07);
+}
+
+/* ── LIGHT MODE ── */
+html.light {
+  --bg:        #F6F8FA;
+  --bg1:       #FFFFFF;
+  --bg2:       #EFF1F3;
+  --bg3:       #E4E7EB;
+  --border:    rgba(0,0,0,0.07);
+  --border2:   rgba(0,0,0,0.12);
+  --border3:   rgba(0,0,0,0.22);
+  --text:      #0D1117;
+  --text2:     #24292F;
+  --muted:     #57606A;
+  --soft:      #6E7781;
+  --blue:      #0969DA;
+  --blue2:     #0550AE;
+  --blue-dim:  rgba(9,105,218,0.07);
+  --green:     #1A7F37;
+  --green-dim: rgba(26,127,55,0.08);
+  --purple:    #6E40C9;
+  --nav-bg:    rgba(246,248,250,0.92);
+  --dot:       rgba(0,0,0,0.06);
+}
+
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text2);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background .3s, color .3s;
+}
+
+/* Nothing-style dot grid */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: radial-gradient(circle, var(--dot) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none; z-index: 0;
+}
+
+body::before {
+  content: '';
+  position: fixed; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--blue) 30%, var(--purple) 70%, transparent 100%);
+  z-index: 100; opacity: 0.7;
+}
+
+.sidebar {
+  position: fixed; left: 0; top: 0; bottom: 0; width: 3px;
+  background: linear-gradient(180deg, transparent 0%, var(--blue) 30%, var(--purple) 70%, transparent 100%);
+  opacity: 0.2; z-index: 10;
+  transition: opacity .3s;
+}
+@media(max-width:768px){ .sidebar { display: none; } }
+
+.wrap {
+  max-width: 900px; margin: 0 auto;
+  padding: 0 40px 120px;
+  position: relative; z-index: 2;
+}
+@media(max-width:768px){ .wrap { padding: 0 20px 80px; } }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes glow {
+  0%,100% { box-shadow: 0 0 8px rgba(88,166,255,.3); }
+  50% { box-shadow: 0 0 20px rgba(88,166,255,.6); }
+}
+@keyframes blink {
+  0%,100% { opacity: 1; } 50% { opacity: 0.2; }
+}
+
+/* ── NAV ── */
+.navbar {
+  position: sticky; top: 0; z-index: 50;
+  backdrop-filter: blur(20px);
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px; margin: 0 -40px;
+  transition: background .3s, border-color .3s;
+}
+@media(max-width:768px){ .navbar { padding: 0 20px; margin: 0 -20px; } }
+
+.nav-inner {
+  max-width: 900px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 52px;
+}
+.nav-logo {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px; font-weight: 500; color: var(--text);
+  transition: color .3s;
+}
+.nav-logo span { color: var(--blue); }
+
+.nav-right { display: flex; align-items: center; gap: 20px; }
+.nav-links { display: flex; gap: 24px; }
+.nav-links a {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px; color: var(--muted); text-decoration: none;
+  letter-spacing: .04em; transition: color .15s;
+}
+.nav-links a:hover { color: var(--blue); }
+@media(max-width:560px){ .nav-links { display: none; } }
+
+/* ── THEME TOGGLE ── */
+.theme-toggle {
+  display: flex; align-items: center; gap: 7px;
+  background: var(--bg2); border: 1px solid var(--border2);
+  border-radius: 20px; padding: 4px 6px 4px 10px;
+  cursor: pointer; user-select: none; flex-shrink: 0;
+  transition: border-color .2s, background .3s;
+}
+.theme-toggle:hover { border-color: var(--blue); }
+.toggle-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--muted); white-space: nowrap; transition: color .2s;
+}
+.toggle-track {
+  width: 32px; height: 18px; border-radius: 9px;
+  background: var(--bg3); border: 1px solid var(--border2);
+  position: relative; flex-shrink: 0;
+  transition: background .3s, border-color .2s;
+}
+html.light .toggle-track { background: var(--blue); border-color: var(--blue); }
+.toggle-thumb {
+  position: absolute; top: 2px; left: 2px;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--muted);
+  transition: transform .25s cubic-bezier(.4,0,.2,1), background .25s;
+  display: flex; align-items: center; justify-content: center; font-size: 7px;
+}
+html.light .toggle-thumb { transform: translateX(14px); background: #fff; }
+
+/* ── HERO ── */
+.hero {
+  padding: 72px 0 60px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 80px;
+  animation: fadeUp .6s ease both;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px; letter-spacing: .15em; text-transform: uppercase;
+  color: var(--green); background: var(--green-dim);
+  border: 1px solid rgba(63,185,80,.2);
+  padding: 5px 12px; border-radius: 20px; margin-bottom: 32px;
+}
+html.light .hero-tag { border-color: rgba(26,127,55,.2); }
+.live-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--green); animation: blink 2s ease-in-out infinite;
+}
+.hero-grid { display: grid; grid-template-columns: 1fr 200px; gap: 40px; align-items: start; }
+@media(max-width:640px){ .hero-grid { grid-template-columns: 1fr; } }
+
+.name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(44px, 7vw, 72px);
+  font-weight: 700; line-height: .95;
+  letter-spacing: -.03em; color: var(--text); margin-bottom: 4px;
+  transition: color .3s;
+}
+.name-hl {
+  background: linear-gradient(135deg, var(--blue) 0%, var(--purple) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-role {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px; color: var(--blue); letter-spacing: .04em;
+  margin-top: 12px; margin-bottom: 16px; transition: color .3s;
+}
+.hero-desc { font-size: 14.5px; line-height: 1.85; color: var(--muted); max-width: 500px; transition: color .3s; }
+.hero-desc strong { color: var(--text2); font-weight: 500; transition: color .3s; }
+
+.contact-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.c-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+  padding: 6px 14px; border-radius: 6px;
+  border: 1px solid var(--border2); color: var(--muted); background: var(--bg2);
+  text-decoration: none; letter-spacing: .03em;
+  transition: border-color .18s, color .18s, background .3s;
+}
+.c-pill:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-dim); }
+
+.stats-grid { display: grid; gap: 8px; align-self: flex-start; }
+.stat-box {
+  background: var(--bg2); border: 1px solid var(--border2);
+  border-radius: 10px; padding: 14px 16px; text-align: center;
+  transition: border-color .2s, background .3s;
+}
+.stat-box:hover { border-color: var(--blue); }
+.stat-n {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 28px; font-weight: 700; line-height: 1;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; display: block;
+}
+.stat-l {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px; color: var(--muted); letter-spacing: .1em;
+  text-transform: uppercase; margin-top: 4px; display: block; transition: color .3s;
+}
+
+/* ── SECTION ── */
+.sec { margin-bottom: 72px; animation: fadeUp .6s ease both; }
+.sec:nth-child(2){animation-delay:.06s} .sec:nth-child(3){animation-delay:.12s}
+.sec:nth-child(4){animation-delay:.18s} .sec:nth-child(5){animation-delay:.24s}
+.sec:nth-child(6){animation-delay:.30s}
+
+.sec-header { display: flex; align-items: center; gap: 14px; margin-bottom: 32px; }
+.sec-idx { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--blue); letter-spacing: .08em; opacity: 0.6; }
+.sec-title { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600; color: var(--text); letter-spacing: -.01em; transition: color .3s; }
+.sec-line { flex: 1; height: 1px; background: var(--border); transition: background .3s; }
+
+/* ── SKILLS ── */
+.skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media(max-width:560px){ .skills-grid { grid-template-columns: 1fr; } }
+
+.sk-card {
+  background: var(--bg1); border: 1px solid var(--border);
+  border-radius: 10px; padding: 18px 20px;
+  transition: border-color .2s, background .3s;
+}
+.sk-card:hover { border-color: var(--border3); background: var(--bg2); }
+.sk-card.wide { grid-column: span 2; }
+@media(max-width:560px){ .sk-card.wide { grid-column: span 1; } }
+
+.sk-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.sk-icon {
+  width: 28px; height: 28px; border-radius: 6px;
+  background: var(--bg3); border: 1px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; flex-shrink: 0; transition: background .3s;
+}
+.sk-label { font-size: 11.5px; font-weight: 600; color: var(--text2); letter-spacing: .01em; transition: color .3s; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.tag {
+  font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+  padding: 3px 9px; border-radius: 4px;
+  border: 1px solid var(--border); color: var(--muted); background: var(--bg2);
+  transition: border-color .15s, color .15s, background .3s;
+}
+.tag:hover { border-color: var(--blue); color: var(--blue); }
+.tag.prime { border-color: rgba(88,166,255,.25); color: var(--blue2); background: var(--blue-dim); }
+html.light .tag.prime { border-color: rgba(9,105,218,.2); color: var(--blue); }
+.tag.prl { border-color: rgba(188,140,255,.2); color: var(--purple); background: rgba(188,140,255,.06); }
+html.light .tag.prl { border-color: rgba(110,64,201,.2); background: rgba(110,64,201,.05); }
+
+/* ── TIMELINE ── */
+.timeline { display: flex; flex-direction: column; }
+.t-item { display: grid; grid-template-columns: 16px 1fr; gap: 0 24px; padding-bottom: 44px; }
+.t-item:last-child { padding-bottom: 0; }
+.t-col { display: flex; flex-direction: column; align-items: center; padding-top: 5px; }
+.t-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  border: 2px solid var(--soft); background: var(--bg);
+  flex-shrink: 0; z-index: 1; transition: background .3s, border-color .3s;
+}
+.t-dot.now { border-color: var(--blue); background: var(--blue); animation: glow 3s ease-in-out infinite; }
+.t-vert { flex: 1; width: 1px; background: var(--border); margin-top: 6px; transition: background .3s; }
+.t-item:last-child .t-vert { display: none; }
+.t-company { font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 2px; transition: color .3s; }
+.t-role { font-size: 13px; font-weight: 500; color: var(--blue); margin-bottom: 4px; transition: color .3s; }
+.t-period {
+  font-family: 'IBM Plex Mono', monospace; font-size: 9px;
+  color: var(--soft); letter-spacing: .07em;
+  display: inline-flex; align-items: center; gap: 8px; transition: color .3s;
+}
+.t-period .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--soft); }
+.t-head { margin-bottom: 14px; }
+.t-points { display: flex; flex-direction: column; gap: 8px; }
+.t-p { font-size: 13px; line-height: 1.75; color: var(--muted); padding-left: 16px; position: relative; transition: color .3s; }
+.t-p::before { content: ''; position: absolute; left: 0; top: 10px; width: 5px; height: 1px; background: var(--blue); opacity: 0.5; }
+.t-p strong { color: var(--text2); font-weight: 500; transition: color .3s; }
+
+/* ── PROJECTS ── */
+.proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media(max-width:640px){ .proj-grid { grid-template-columns: 1fr; } }
+
+.proj-featured {
+  grid-column: span 2;
+  background: var(--bg1); border: 1px solid var(--border2);
+  border-radius: 12px; padding: 24px 24px 20px;
+  position: relative; overflow: hidden;
+  transition: border-color .2s, background .3s, transform .2s;
+}
+.proj-featured::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--purple), #3FB950);
+}
+.proj-featured:hover { border-color: var(--border3); transform: translateY(-2px); background: var(--bg2); }
+@media(max-width:640px){ .proj-featured { grid-column: span 1; } }
+
+.feat-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.feat-title-block { display: flex; align-items: center; gap: 10px; }
+.feat-name { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 700; color: var(--text); transition: color .3s; }
+.feat-live {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-family: 'IBM Plex Mono', monospace; font-size: 9px;
+  color: var(--green); background: var(--green-dim);
+  border: 1px solid rgba(63,185,80,.2); padding: 3px 9px; border-radius: 20px; letter-spacing: .08em;
+}
+html.light .feat-live { border-color: rgba(26,127,55,.2); }
+.feat-live-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--green); animation: blink 2s infinite; }
+.feat-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+.feat-badge {
+  font-family: 'IBM Plex Mono', monospace; font-size: 9px;
+  padding: 3px 9px; border-radius: 4px;
+  border: 1px solid var(--border2); color: var(--muted); background: var(--bg3);
+  transition: background .3s;
+}
+.feat-desc { font-size: 12.5px; line-height: 1.75; color: var(--muted); margin-bottom: 14px; transition: color .3s; }
+.feat-desc strong { color: var(--text2); font-weight: 500; transition: color .3s; }
+.feat-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.feat-arch {
+  font-family: 'IBM Plex Mono', monospace; font-size: 9.5px;
+  color: var(--purple); background: rgba(188,140,255,.06);
+  border: 1px solid rgba(188,140,255,.18); padding: 4px 12px; border-radius: 4px; letter-spacing: .04em;
+}
+html.light .feat-arch { border-color: rgba(110,64,201,.18); color: var(--purple); }
+
+.proj-card {
+  background: var(--bg1); border: 1px solid var(--border);
+  border-radius: 10px; padding: 22px 22px 18px;
+  display: flex; flex-direction: column;
+  transition: border-color .2s, transform .2s, background .3s;
+  position: relative; overflow: hidden;
+}
+.proj-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--purple));
+  opacity: 0; transition: opacity .2s;
+}
+.proj-card:hover { border-color: var(--border3); transform: translateY(-3px); background: var(--bg2); }
+.proj-card:hover::before { opacity: 1; }
+.proj-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 10px; }
+.proj-name { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: var(--text); transition: color .3s; }
+.proj-badge {
+  font-family: 'IBM Plex Mono', monospace; font-size: 9px;
+  padding: 3px 8px; border-radius: 4px;
+  border: 1px solid var(--border2); color: var(--muted); background: var(--bg3);
+  white-space: nowrap; transition: background .3s;
+}
+.proj-desc { font-size: 12.5px; line-height: 1.75; color: var(--muted); flex: 1; margin-bottom: 14px; transition: color .3s; }
+.proj-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; }
+
+/* ── EDUCATION ── */
+.edu-block {
+  background: var(--bg1); border: 1px solid var(--border);
+  border-radius: 10px; padding: 26px 28px;
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;
+  transition: border-color .2s, background .3s;
+}
+.edu-block:hover { border-color: var(--border3); }
+.edu-deg { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 5px; transition: color .3s; }
+.edu-uni { font-size: 13px; color: var(--muted); margin-bottom: 8px; transition: color .3s; }
+.edu-gpa { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--blue2); letter-spacing: .03em; transition: color .3s; }
+.edu-year {
+  font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--blue);
+  background: var(--blue-dim); border: 1px solid rgba(88,166,255,.2);
+  padding: 5px 12px; border-radius: 6px; white-space: nowrap;
+  transition: color .3s, background .3s;
+}
+html.light .edu-year { border-color: rgba(9,105,218,.2); }
+
+/* ── LANGUAGES ── */
+.lang-wrap { display: flex; gap: 10px; flex-wrap: wrap; }
+.lang-chip {
+  font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+  padding: 8px 20px; border-radius: 6px;
+  border: 1px solid var(--border2); color: var(--text2); background: var(--bg2);
+  transition: border-color .18s, color .18s, background .3s;
+}
+.lang-chip:hover { border-color: var(--blue); color: var(--blue); }
+
+/* ── FOOTER ── */
+.footer {
+  margin-top: 80px; padding-top: 28px;
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 16px; transition: border-color .3s;
+}
+.footer-id { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: var(--text); transition: color .3s; }
+.footer-sub { font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: var(--soft); letter-spacing: .07em; margin-top: 3px; transition: color .3s; }
+.footer-links { display: flex; gap: 10px; }
+.footer-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+  padding: 8px 16px; border-radius: 6px;
+  border: 1px solid var(--border2); color: var(--muted); background: var(--bg2);
+  text-decoration: none; letter-spacing: .03em;
+  transition: border-color .18s, color .18s, background .3s;
+}
+.footer-btn:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-dim); }
+.footer-btn svg { width: 13px; height: 13px; fill: currentColor; flex-shrink: 0; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--bg3); border-radius: 4px; }
+
+@media(max-width:768px){
+  .hero { padding: 52px 0 44px; margin-bottom: 56px; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .sk-card.wide { grid-column: span 1; }
+  .proj-grid { grid-template-columns: 1fr; }
+  .proj-featured { grid-column: span 1; }
+  .edu-block { flex-direction: column; gap: 12px; }
+  .footer { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+<div class="sidebar"></div>
+<div class="wrap">
+
+<!-- NAV -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">sk<span>.</span>dev</div>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+      </div>
+      <div class="theme-toggle" onclick="toggleTheme()">
+        <span class="toggle-label" id="toggleLabel">Dark</span>
+        <div class="toggle-track">
+          <div class="toggle-thumb"><span id="toggleIcon">🌙</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-tag"><span class="live-dot"></span>Open to Opportunities · India</div>
+  <div class="hero-grid">
+    <div>
+      <h1 class="name">Shubham<br><span class="name-hl">Kumar</span></h1>
+      <div class="hero-role">// Software Developer · Mobile &amp; Cross-Platform</div>
+      <p class="hero-desc">Building <strong>production-grade mobile applications</strong> for Android, iOS and Web with Flutter and React Native. End-to-end ownership — from requirements and architecture to store deployment and post-release stability.</p>
+      <div class="contact-bar">
+        <a class="c-pill" href="mailto:iamjaiswal76@gmail.com">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          iamjaiswal76@gmail.com
+        </a>
+        <a class="c-pill" href="tel:+919621332963">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.5a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.66h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 10a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 17z"/></svg>
+          +91 96213 32963
+        </a>
+        <a class="c-pill" href="https://www.linkedin.com/in/shubham-kumar-603a40169" target="_blank">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-box">
+        <span class="stat-n">3+</span>
+        <span class="stat-l">Years<br>Experience</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- SKILLS -->
+<section class="sec" id="skills">
+  <div class="sec-header"><span class="sec-idx">01</span><h2 class="sec-title">Technical Skills</h2><span class="sec-line"></span></div>
+  <div class="skills-grid">
+    <div class="sk-card wide">
+      <div class="sk-hd"><div class="sk-icon">📱</div><div class="sk-label">Languages & Frameworks</div></div>
+      <div class="tags">
+        <span class="tag prime">Flutter</span><span class="tag prime">React Native</span><span class="tag prime">Dart</span><span class="tag prime">Kotlin</span><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag prl">Angular</span>
+      </div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-hd"><div class="sk-icon">🔄</div><div class="sk-label">State Management</div></div>
+      <div class="tags"><span class="tag prime">Bloc</span><span class="tag prime">Provider</span><span class="tag">Redux</span></div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-hd"><div class="sk-icon">🖥️</div><div class="sk-label">Platforms</div></div>
+      <div class="tags"><span class="tag prime">Android</span><span class="tag prime">iOS</span><span class="tag">Web</span></div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-hd"><div class="sk-icon">⚡</div><div class="sk-label">Backend & Services</div></div>
+      <div class="tags"><span class="tag prime">Firebase</span><span class="tag">REST APIs</span><span class="tag">WebSockets</span><span class="tag">Push Notifications</span></div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-hd"><div class="sk-icon">🚀</div><div class="sk-label">CI/CD & Release</div></div>
+      <div class="tags"><span class="tag prime">GitHub Actions</span><span class="tag">CI/CD Pipelines</span><span class="tag">Play Store</span><span class="tag">App Store Connect</span></div>
+    </div>
+    <div class="sk-card wide">
+      <div class="sk-hd"><div class="sk-icon">🛠️</div><div class="sk-label">Tools & Specialties</div></div>
+      <div class="tags">
+        <span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Bitbucket</span><span class="tag prime">Zebra DataWedge API</span><span class="tag prime">QR / Barcode Scanning</span><span class="tag">NFC</span><span class="tag">In-App Purchases</span><span class="tag">Multi-Language Support</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="sec" id="experience">
+  <div class="sec-header"><span class="sec-idx">02</span><h2 class="sec-title">Work Experience</h2><span class="sec-line"></span></div>
+  <div class="timeline">
+    <div class="t-item">
+      <div class="t-col"><div class="t-dot now"></div><div class="t-vert"></div></div>
+      <div>
+        <div class="t-head">
+          <div class="t-company">Spirehub Software Pvt Ltd</div>
+          <div class="t-role">Mobile Application Developer</div>
+          <div class="t-period">DEC 2023<span class="dot"></span>PRESENT<span class="dot"></span>NOIDA</div>
+        </div>
+        <div class="t-points">
+          <div class="t-p">Building and maintaining <strong>cross-platform applications</strong> for Android and iOS using Flutter and React Native.</div>
+          <div class="t-p">Handled features and modules <strong>end-to-end</strong> — from requirement discussion to development, testing, and store deployment.</div>
+          <div class="t-p">Collaborated closely with designers, backend developers, and QA teams to ensure timely and stable releases.</div>
+        </div>
+      </div>
+    </div>
+    <div class="t-item">
+      <div class="t-col"><div class="t-dot"></div><div class="t-vert"></div></div>
+      <div>
+        <div class="t-head">
+          <div class="t-company">DigitalPetro Pvt Ltd</div>
+          <div class="t-role">Software Engineer</div>
+          <div class="t-period">OCT 2022<span class="dot"></span>APR 2023<span class="dot"></span>BANGALORE</div>
+        </div>
+        <div class="t-points">
+          <div class="t-p">Developed a <strong>Flutter web application</strong> for fuel stations to visualise transaction data, reducing manual reporting effort.</div>
+          <div class="t-p">Built a <strong>label maker app</strong> using Angular and Canvas, enabling custom label design workflows.</div>
+          <div class="t-p">Worked closely with product teams to improve usability and application performance.</div>
+        </div>
+      </div>
+    </div>
+    <div class="t-item">
+      <div class="t-col"><div class="t-dot"></div><div class="t-vert"></div></div>
+      <div>
+        <div class="t-head">
+          <div class="t-company">Corevo Pvt Ltd</div>
+          <div class="t-role">Software Engineer Trainee</div>
+          <div class="t-period">NOV 2021<span class="dot"></span>SEP 2022<span class="dot"></span>NOIDA</div>
+        </div>
+        <div class="t-points">
+          <div class="t-p">Worked on the <strong>Cloudpost platform</strong> — built an Angular admin panel and integrated REST APIs for multi-vendor data management.</div>
+          <div class="t-p">Improved workflows, API communication and overall application functionality.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="sec" id="projects">
+  <div class="sec-header"><span class="sec-idx">03</span><h2 class="sec-title">Key Projects</h2><span class="sec-line"></span></div>
+  <div class="proj-grid">
+
+    <!-- GradeXLink featured -->
+    <div class="proj-featured">
+      <div class="feat-header">
+        <div class="feat-title-block">
+          <div class="feat-name">GradeXLink</div>
+          <span class="feat-live"><span class="feat-live-dot"></span>Production</span>
+        </div>
+        <div class="feat-badges">
+          <span class="feat-badge">Flutter</span>
+          <span class="feat-badge">iOS · Android · Web</span>
+        </div>
+      </div>
+      <p class="feat-desc">All-in-one <strong>employee management platform</strong> for logistics companies. Modular architecture covering HR, attendance, logistics, payroll, e-learning and real-time communication — built for iOS, Android and Web with <strong>15+ language support</strong>.</p>
+      <div class="feat-footer">
+        <span class="feat-arch">⬡ Modular Architecture · iOS · Android · Web</span>
+        <div class="tags">
+          <span class="tag prime">Flutter</span><span class="tag prime">Firebase</span><span class="tag prime">Supabase</span><span class="tag">Real-time Sync</span><span class="tag prl">15+ Languages</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-top"><div class="proj-name">SmartYou</div><span class="proj-badge">Flutter · Zebra</span></div>
+      <p class="proj-desc">Enterprise app for Zebra devices integrating DataWedge API for QR/barcode scanning. Asset scanning, relocation, history tracking. Live on Google Play Store.</p>
+      <div class="proj-tags"><span class="tag prime">Zebra DataWedge</span><span class="tag">Barcode/QR</span><span class="tag">Asset Mgmt</span><span class="tag">Play Store</span></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-top"><div class="proj-name">Sudoku Vs</div><span class="proj-badge">React Native · iOS & Android</span></div>
+      <p class="proj-desc">Competitive puzzle app. Managed RN upgrades, floating-point score fixes, In-App Purchases, subscriptions, review prompts across both platforms.</p>
+      <div class="proj-tags"><span class="tag prime">In-App Purchases</span><span class="tag">Subscriptions</span><span class="tag">RN Upgrade</span><span class="tag">App Store</span></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-top"><div class="proj-name">CoachByApp</div><span class="proj-badge">Flutter · iOS & Android</span></div>
+      <p class="proj-desc">Cross-platform coaching app with real-time chat, progress tracking and trainer–user interaction. Multi-language support. Deployed to both stores.</p>
+      <div class="proj-tags"><span class="tag prime">Multi-Language</span><span class="tag">Real-time Chat</span><span class="tag">Progress Tracking</span><span class="tag">Dual Store</span></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-top"><div class="proj-name">Smyline</div><span class="proj-badge">Flutter · iOS & Android</span></div>
+      <p class="proj-desc">Healthcare app for dental appointments, treatment tracking and doctor–patient chat. Focused on UI consistency, performance and reliable REST API integration.</p>
+      <div class="proj-tags"><span class="tag prime">Healthcare</span><span class="tag">Appointments</span><span class="tag">In-App Chat</span><span class="tag">REST APIs</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="sec" id="education">
+  <div class="sec-header"><span class="sec-idx">04</span><h2 class="sec-title">Education</h2><span class="sec-line"></span></div>
+  <div class="edu-block">
+    <div>
+      <div class="edu-deg">B.Tech — Computer Science &amp; Engineering</div>
+      <div class="edu-uni">Dr APJ Abdul Kalam Technical University, Lucknow, India</div>
+      <div class="edu-gpa">GPA: 7.6 / 10.0</div>
+    </div>
+    <span class="edu-year">2017 – 2021</span>
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<section class="sec">
+  <div class="sec-header"><span class="sec-idx">05</span><h2 class="sec-title">Languages</h2><span class="sec-line"></span></div>
+  <div class="lang-wrap">
+    <span class="lang-chip">English</span>
+    <span class="lang-chip">Hindi</span>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div>
+    <div class="footer-id">Shubham Kumar</div>
+    <div class="footer-sub">SOFTWARE DEVELOPER · FLUTTER · REACT NATIVE · CROSS-PLATFORM</div>
+  </div>
+  <div class="footer-links">
+    <a class="footer-btn" href="https://www.linkedin.com/in/shubham-kumar-603a40169" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      LinkedIn
+    </a>
+    <a class="footer-btn" href="mailto:iamjaiswal76@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      Email
+    </a>
+  </div>
+</footer>
+
+</div>
+
+<script>
+  function toggleTheme() {
+    const isLight = document.documentElement.classList.toggle('light');
+    document.getElementById('toggleLabel').textContent = isLight ? 'Light' : 'Dark';
+    document.getElementById('toggleIcon').textContent  = isLight ? '☀️' : '🌙';
+    try { localStorage.setItem('sk-theme', isLight ? 'light' : 'dark'); } catch(e){}
+  }
+  try {
+    if (localStorage.getItem('sk-theme') === 'light') {
+      document.documentElement.classList.add('light');
+      document.getElementById('toggleLabel').textContent = 'Light';
+      document.getElementById('toggleIcon').textContent  = '☀️';
+    }
+  } catch(e){}
+</script>
+</body>
+</html>
